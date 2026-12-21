@@ -158,7 +158,7 @@ function Stop-All {
 
 function Open-Chat {
     $chat = "C:/Users/Arin-Mn/AppData/Local/Programs/PolyStrata/polystrata-chat.ps1"
-    Start-Process wt -ArgumentList "new-tab", "--title", "PolyStrata CLI", "powershell", "-NoExit", "-ExecutionPolicy", "Bypass", "-File", $chat
+    Start-Process powershell.exe -ArgumentList "-NoExit","-ExecutionPolicy","Bypass","-File",$chat
 }
 
 $script:pollTimer = $null
@@ -184,7 +184,7 @@ function Start-Preset($preset) {
     $timer2.Add_Tick({
         param($sender,$e)
         $script:pollCount++
-        Update-Status
+        try { Invoke-RestMethod http://127.0.0.1:8080/v1/models -TimeoutSec 2 | Out-Null; $script:serving=$true } catch { $script:serving=$false }
         if ($script:serving) {
             $sender.Stop()
             Add-Log "Serving. Opening chat..."
