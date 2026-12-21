@@ -158,7 +158,7 @@ function Stop-All {
 
 function Open-Chat {
     $chat = "C:/Users/Arin-Mn/AppData/Local/Programs/PolyStrata/polystrata-chat.ps1"
-    Start-Process powershell -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-File", $chat
+    Start-Process wt -ArgumentList "new-tab", "--title", "PolyStrata CLI", "powershell", "-NoExit", "-ExecutionPolicy", "Bypass", "-File", $chat
 }
 
 $script:pollTimer = $null
